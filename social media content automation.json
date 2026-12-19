@@ -1,0 +1,206 @@
+{
+  "name": "social media content automation",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyHour"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1_61MfmTCI0RKtZun49MEkUCjtQ2jAcH2IRT6CJlVU3U",
+          "mode": "list",
+          "cachedResultName": "Social Media Automation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_61MfmTCI0RKtZun49MEkUCjtQ2jAcH2IRT6CJlVU3U/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_61MfmTCI0RKtZun49MEkUCjtQ2jAcH2IRT6CJlVU3U/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "162996b5-b7ed-4a00-8f5d-ecba5dbb81cd",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "SEW4vicCMl56b8Jt",
+          "name": "Google Sheets Trigger account 10606"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=System:\n\n\"You are an expert social media strategist and content creator with expertise in content summarization, audience engagement, and multi-platform content adaptation.\"\n\nUser:\n\n\"Analyze the given article and create engaging social media content that:\n\n1. Captures the 3 most important insights from the article.\n2. Includes actionable advice, tips, or useful information.\n3. Maintains the original meaning, tone, and perspective.\n4. Creates an engaging and attention-grabbing headline.\n5. Highlights the key takeaways for the target audience.\n6. Generates a short social media caption with relevant hashtags.\n7. Uses simple, clear, and professional language.\n8. Keeps the content concise and suitable for social media platforms.\n9. Avoids adding information that is not present in the original article.\n\nOutput Format:\n\n- Headline:\n- Article Summary:\n- 3 Key Insights:\n- Actionable Tips:\n- Social Media Caption:\n- Relevant Hashtags:\n\nKeep the article summary under 200 words.\n\nArticle:\n{{$json.newslinkxt}}\"",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        224,
+        0
+      ],
+      "id": "6559110b-4ba9-4321-8712-ac3f8f6e7cfa",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        160,
+        208
+      ],
+      "id": "cbc25b16-6202-480c-9ece-74e73338c85a",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "EugBjBSZySc5KO3f",
+          "name": "Google Gemini(PaLM) Api account 108753"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Assume the role of an industry expert and professional LinkedIn content strategist. Draft an engaging LinkedIn post based on the key insights and summary of a news article.\n\nThe post should:\n\n1. Highlight the most important points and developments from the article.\n2. Provide insightful analysis and connect the topic with current industry trends.\n3. Explain the importance and implications of the news for professionals and the target audience.\n4. Encourage professional engagement, discussions, and meaningful conversations.\n5. Maintain a professional, informative, and engaging tone.\n6. Start with an attention-grabbing opening or headline.\n7. Organize the content into short, readable paragraphs.\n8. Include a professional call to action at the end.\n9. Add 5–8 relevant and trending hashtags.\n10. Avoid unnecessary information, misleading claims, and repetition.\n\nSince LinkedIn supports detailed professional content, ensure the post is informative, structured, and valuable to readers.\n\nHere is the summary of the article from the previous node:\n\n{{$json.text  }}",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        592,
+        0
+      ],
+      "id": "d396c209-4d3e-4219-a28c-833f2f63a971",
+      "name": "Basic LLM Chain1"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.1-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        528,
+        208
+      ],
+      "id": "f93b089b-ba80-445f-ab1d-12df9baf16c5",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "EugBjBSZySc5KO3f",
+          "name": "Google Gemini(PaLM) Api account 108753"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "person": "oR3U1NfEEn",
+        "text": "={{ $json.text }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.linkedIn",
+      "typeVersion": 1,
+      "position": [
+        960,
+        0
+      ],
+      "id": "091200b3-a9c8-455e-b658-c5637e304a9c",
+      "name": "Create a post",
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "5b2yWVUKlxGD3rnK",
+          "name": "LinkedIn account 8229"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain1": {
+      "main": [
+        [
+          {
+            "node": "Create a post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "20aac778-84d1-48d1-b502-c4c5823be3dc",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "969257b09ad2942bbaff2e2288304f4969030574d109cdeca05bf11f630884df"
+  },
+  "nodeGroups": [],
+  "id": "LQyG0VUUM5ze0aaL",
+  "tags": []
+}
